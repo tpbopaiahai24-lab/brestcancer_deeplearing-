@@ -72,7 +72,7 @@ Do not upload identifiable clinical images. This research prototype is not for d
 
 ## Breast imaging report companion
 
-This is a separate **local-only** tool for text-based mammography, breast ultrasound, and breast MRI reports. It extracts report sections and BI-RADS phrases as written, offers limited general term notes, and helps users prepare questions for their clinician. It does not interpret scan images or provide an independent diagnosis, cancer-risk estimate, or treatment advice. The app reads reports in memory and does not save or send the upload; do not use the public hosted tabular app for patient reports. Scanned PDFs need a reviewed text transcription because OCR is not built in.
+This separate **local-only** clinician workspace handles text-based mammography, breast ultrasound, and breast MRI reports. It can accept a one-row pseudonymized case-context CSV, organize the radiologist’s report, check which common headings were detected, and compare wording with a prior report. Clinicians can enter their own assessment, plan, and patient-facing explanation into a clearly labeled case brief. It does not read images, label a scan normal/abnormal, or autonomously diagnose or recommend treatment. Uploads are processed in memory and not sent to an AI service; do not use the public hosted app for patient data. See [BREAST_REPORT_COMPANION.md](BREAST_REPORT_COMPANION.md) for the allowed case CSV fields and limits. Scanned PDFs need a reviewed text transcription because OCR is not built in.
 
 ```powershell
 .\.venv-dl\Scripts\python.exe -m streamlit run report_companion_app.py --server.address 127.0.0.1
