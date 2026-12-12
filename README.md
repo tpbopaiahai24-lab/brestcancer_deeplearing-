@@ -18,7 +18,8 @@
 This project combines two related tools:
 
 - **Traditional benchmark:** six classifiers evaluated on the Wisconsin Diagnostic Breast Cancer (WDBC) dataset and the original Wisconsin breast cancer dataset. The research workflow includes nested cross-validation, paired statistical tests, confidence intervals, feature and scaling studies, calibration, ROC and learning curves, and result verification.
-- **Interactive deep-learning app:** upload a CSV, explore and prepare the data, train a configurable DNN or experimental 1D-CNN, review test-set metrics and plots, then predict on new rows or a manually entered observation.
+- **Interactive tabular deep-learning app:** upload a CSV, explore and prepare data, train a configurable DNN or experimental 1D-CNN, review test-set metrics, and predict on new rows.
+- **Separate histopathology research app:** locally train and evaluate an ImageNet-pretrained EfficientNetB0 on image tiles with strict patient-level splits, patient-level metrics, validation calibration, human-review flags, and Grad-CAM visual cues.
 
 The app supports binary and multiclass classification. Preprocessing is fitted on training data only, and the target is excluded from model inputs. The DNN is the default; the 1D-CNN is an experimental option for tabular features and should not be assumed to perform better.
 
@@ -58,6 +59,16 @@ Open the local URL printed by Streamlit. The dashboard walks through dataset sel
 
 Saved deep-learning run artifacts are written under `results/deep_learning/`. Model files and per-row prediction exports are ignored by Git by default so local data products are not published accidentally.
 
+## Breast histopathology image research app
+
+Run this workflow separately and locally; it is intentionally not part of the public Streamlit demo. See [HISTOPATHOLOGY_RESEARCH.md](HISTOPATHOLOGY_RESEARCH.md) for the image ZIP and manifest format, dataset guidance, and limitations.
+
+```powershell
+.\.venv-dl\Scripts\python.exe -m streamlit run histopathology_app.py --server.address 127.0.0.1
+```
+
+Do not upload identifiable clinical images. This research prototype is not for diagnosis or patient-care decisions.
+
 ## Reproduce the traditional benchmark
 
 Install the base research dependencies with `python -m pip install -r requirements.txt`. The full benchmark runner is:
@@ -90,15 +101,19 @@ The benchmark and interactive app answer different questions, so their scores sh
 ## Project structure
 
 ```text
-app.py                         Streamlit deep-learning dashboard
+app.py                         Streamlit tabular deep-learning dashboard
+histopathology_app.py           Local-only breast histopathology research app
+histopathology/                 image loading, patient splits, EfficientNet, evaluation
+HISTOPATHOLOGY_RESEARCH.md      image data contract, run instructions, and limitations
 deep_learning/                 preprocessing, DNN/CNN, training, evaluation, prediction
 wdbc/                          traditional models, nested CV, analyses, figures, reports
 data/                          original Wisconsin dataset and accompanying description
 results/
   wdbc/                        WDBC benchmark metrics, tables, and figures
   original/                    original-dataset benchmark metrics, tables, and figures
-  deep_learning/               local trained-run artifacts (generated at runtime)
-tests/                         traditional and deep-learning unit tests
+  deep_learning/               local tabular model artifacts (generated at runtime)
+  histopathology/              local image models and aggregate metrics (generated at runtime)
+tests/                         benchmark, tabular-DL, and image-workflow unit tests
 run_all.py                     traditional benchmark command-line runner
 verify.py                      published/reference result checks
 requirements.txt               runtime and research dependencies
