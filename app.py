@@ -362,6 +362,9 @@ if page == "Home / Project Overview":
     for col, (step, title, body) in zip(cards, card_content):
         col.markdown(f"<div class='soft-card'><div class='step-number'>{step}</div><h3>{title}</h3><p>{body}</p></div>", unsafe_allow_html=True)
     st.markdown("<div class='note' style='margin-top:1rem'><b>Research note:</b> the 1D-CNN imposes a local order on selected columns. Treat it as an experimental architecture; compare models using the same split before drawing conclusions.</div>", unsafe_allow_html=True)
+    st.markdown("### Separate tool · Breast imaging report companion")
+    st.markdown("<div class='soft-card'><h3>Read the wording in a mammogram, breast ultrasound, or breast MRI report</h3><p>This separate local tool organizes the radiologist’s written Findings, Impression, BI-RADS wording, and stated follow-up, with a few plain-language term notes. It does not read scan images or provide a new diagnosis or treatment plan. Do not upload identifiable medical reports to this public demo.</p></div>", unsafe_allow_html=True)
+    st.code(r".\.venv-dl\Scripts\python.exe -m streamlit run report_companion_app.py --server.address 127.0.0.1", language="powershell")
     if frame is not None:
         st.markdown("### Dataset preview")
         st.dataframe(frame.head(8), width="stretch")

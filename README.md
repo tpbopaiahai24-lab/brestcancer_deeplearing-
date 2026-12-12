@@ -20,6 +20,7 @@ This project combines two related tools:
 - **Traditional benchmark:** six classifiers evaluated on the Wisconsin Diagnostic Breast Cancer (WDBC) dataset and the original Wisconsin breast cancer dataset. The research workflow includes nested cross-validation, paired statistical tests, confidence intervals, feature and scaling studies, calibration, ROC and learning curves, and result verification.
 - **Interactive tabular deep-learning app:** upload a CSV, explore and prepare data, train a configurable DNN or experimental 1D-CNN, review test-set metrics, and predict on new rows.
 - **Separate histopathology research app:** locally train and evaluate an ImageNet-pretrained EfficientNetB0 on image tiles with strict patient-level splits, patient-level metrics, validation calibration, human-review flags, and Grad-CAM visual cues.
+- **Separate breast imaging report companion:** locally organize the radiologist’s written mammogram, breast ultrasound, or breast MRI report, quote its stated assessment and follow-up, and provide a small set of general term notes and clinician questions. It does not create a diagnosis or treatment plan.
 
 The app supports binary and multiclass classification. Preprocessing is fitted on training data only, and the target is excluded from model inputs. The DNN is the default; the 1D-CNN is an experimental option for tabular features and should not be assumed to perform better.
 
@@ -69,6 +70,16 @@ Run this workflow separately and locally; it is intentionally not part of the pu
 
 Do not upload identifiable clinical images. This research prototype is not for diagnosis or patient-care decisions.
 
+## Breast imaging report companion
+
+This is a separate **local-only** tool for text-based mammography, breast ultrasound, and breast MRI reports. It extracts report sections and BI-RADS phrases as written, offers limited general term notes, and helps users prepare questions for their clinician. It does not interpret scan images or provide an independent diagnosis, cancer-risk estimate, or treatment advice. The app reads reports in memory and does not save or send the upload; do not use the public hosted tabular app for patient reports. Scanned PDFs need a reviewed text transcription because OCR is not built in.
+
+```powershell
+.\.venv-dl\Scripts\python.exe -m streamlit run report_companion_app.py --server.address 127.0.0.1
+```
+
+See [BREAST_REPORT_COMPANION.md](BREAST_REPORT_COMPANION.md) for the file formats, workflow, and limits. Report sections and modality terminology are based on the wording of the source report; ACR describes standardized findings, final assessment, and management recommendations for breast imaging ([ACR BI-RADS](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS)).
+
 ## Reproduce the traditional benchmark
 
 Install the base research dependencies with `python -m pip install -r requirements.txt`. The full benchmark runner is:
@@ -103,6 +114,9 @@ The benchmark and interactive app answer different questions, so their scores sh
 ```text
 app.py                         Streamlit tabular deep-learning dashboard
 histopathology_app.py           Local-only breast histopathology research app
+report_companion_app.py          Local-only breast report explainer
+report_companion/                report text extraction and section matching
+BREAST_REPORT_COMPANION.md      report workflow, data handling, and limitations
 histopathology/                 image loading, patient splits, EfficientNet, evaluation
 HISTOPATHOLOGY_RESEARCH.md      image data contract, run instructions, and limitations
 deep_learning/                 preprocessing, DNN/CNN, training, evaluation, prediction
